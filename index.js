@@ -3,9 +3,10 @@ import mongoose from "mongoose";
 import userRouter from "./routers/userRouter.js";
 import authenticateUser from "./middlewares/authenticate.js";
 import productRouter from "./routers/productRouter.js";
+import dotenv from "dotenv";
+dotenv.config();
 
-const mongoUri =
-  "mongodb://admin:12345a@ac-zc0wsty-shard-00-00.xo7r6vr.mongodb.net:27017,ac-zc0wsty-shard-00-01.xo7r6vr.mongodb.net:27017,ac-zc0wsty-shard-00-02.xo7r6vr.mongodb.net:27017/?ssl=true&replicaSet=atlas-13h49y-shard-0&authSource=admin";
+const mongoUri = process.env.mongo_URI;
 
 mongoose
   .connect(mongoUri)
